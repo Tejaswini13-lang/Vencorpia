@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vencorpia – Smart Event Planning</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #f7f8fc;
+      color: #2d3748;
+    }
+
+    /* HEADER */
+    header {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      padding: 30px;
+      text-align: center;
+      font-size: 30px;
+      font-weight: 600;
+    }
+
+    /* NAVBAR */
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      background: white;
+      padding: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav button {
+      background: none;
+      border: none;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 8px 16px;
+      border-radius: 20px;
+    }
+
+    nav button:hover {
+      background: #edf2ff;
+      color: #5a67d8;
+    }
+
+    section {
+      display: none;
+      padding: 60px 8%;
+      animation: fade 0.6s ease-in;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #5a67d8, #805ad5);
+      color: white;
+      padding: 80px 40px;
+      border-radius: 20px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 44px;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      opacity: 0.9;
+    }
+
+    .hero button {
+      margin-top: 30px;
+      padding: 14px 36px;
+      border-radius: 30px;
+      border: none;
+      background: white;
+      color: #5a67d8;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* STEPS */
+    .steps {
+      margin-top: 50px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+    }
+
+    .step {
+      background: white;
+      padding: 25px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      font-weight: 500;
+    }
+
+    /* CARDS */
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 25px;
+      margin-bottom: 25px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+    }
+
+    h2 {
+      margin-bottom: 25px;
+      font-size: 28px;
+    }
+
+    /* FORM */
+    label {
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0 20px;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      font-family: inherit;
+    }
+
+    .btn-main {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* VENDORS */
+    .vendor {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .badge {
+      background: #48bb78;
+      color: white;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      margin-left: 8px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #1a202c;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      font-size: 14px;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  Vencorpia – AI Powered Event Management
+</header>
+
+<nav>
+  <button onclick="show('home')">Home</button>
+  <button onclick="show('event')">Create Event</button>
+  <button onclick="show('vendors')">Vendors</button>
+  <button onclick="show('ai')">AI Planner</button>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="active">
+  <div class="hero">
+    <h1>Plan Events Smarter with AI</h1>
+    <p>All your vendors, budget & planning in one intelligent platform</p>
+    <button>Start Planning</button>
+  </div>
+
+  <div class="steps">
+    <div class="step">📅 Create Event</div>
+    <div class="step">🤖 AI Planning</div>
+    <div class="step">🏢 Choose Vendors</div>
+    <div class="step">✅ Book & Manage</div>
+  </div>
+</section>
+
+<!-- EVENT -->
+<section id="event">
+  <h2>Create Your Event</h2>
+  <div class="card">
+    <label>Event Type</label>
+    <select>
+      <option>Wedding</option>
+      <option>Birthday</option>
+      <option>Corporate Event</option>
+    </select>
+
+    <label>Event Date</label>
+    <input type="date">
+
+    <label>Location</label>
+    <input type="text" placeholder="City name">
+
+    <label>Guest Count</label>
+    <input type="number" placeholder="Example: 200">
+
+    <label>Budget (₹)</label>
+    <input type="number" placeholder="Example: 500000">
+
+    <button class="btn-main">Generate AI Plan</button>
+  </div>
+</section>
+
+<!-- VENDORS -->
+<section id="vendors">
+  <h2>Verified Vendors</h2>
+
+  <div class="card vendor">
+    <div>
+      <b>Royal Convention Hall</b><span class="badge">Verified</span><br>
+      Capacity: 500 • ₹2,00,000
+    </div>
+    <button class="btn-main">Book</button>
+  </div>
+
+  <div class="card vendor">
+    <div>
+      <b>Elite Caterers</b><span class="badge">AI Pick</span><br>
+      ₹800 / plate
+    </div>
+    <button class="btn-main">Book</button>
+  </div>
+</section>
+
+<!-- AI -->
+<section id="ai">
+  <h2>AI Smart Planner</h2>
+
+  <div class="card">🤖 <b>Menu Planning</b><br>Optimized menu under budget</div>
+  <div class="card">🎨 <b>Decor Theme</b><br>Elegant traditional setup</div>
+  <div class="card">💰 <b>Budget Split</b><br>Venue 35% • Catering 40% • Decor 25%</div>
+</section>
+
+<footer>
+  © 2026 Vencorpia | Intelligent Event Ecosystem
+</footer>
+
+<script>
+  function show(id) {
+    document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+  }
+</script>
+
+</body>
+</html>
